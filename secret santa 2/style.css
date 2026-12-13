@@ -1,0 +1,128 @@
+:root{
+  --night:#0f1b2d; --night2:#1d2f4a;
+  --red:#c0392b; --green:#2f6b4f; --gold:#e8b44a;
+  --paper:#f3e4c0; --ink:#4a2f1b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:'Caveat',cursive;
+  color:#fff;
+  background:radial-gradient(ellipse at top,var(--night2),var(--night) 70%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+canvas{position:fixed;inset:0;pointer-events:none}
+#snow{z-index:1}
+#fw{z-index:50}
+
+/* string lights, a bit uneven like real ones */
+.lights{position:fixed;top:0;left:0;right:0;height:46px;z-index:5;pointer-events:none;
+  border-bottom:2px solid #1a1a1a;display:flex;justify-content:space-around}
+.lights i{width:14px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:6px;
+  animation:blink 1.6s infinite alternate;box-shadow:0 0 14px currentColor}
+@keyframes blink{from{opacity:.35}to{opacity:1}}
+
+.screen{position:relative;z-index:10;min-height:100vh;display:none;
+  align-items:center;justify-content:center;padding:70px 16px 40px}
+.screen.show{display:flex}
+
+/* disclaimer note pinned on a board */
+.note{
+  background:#fff8dc;color:#3b2a1a;max-width:460px;width:100%;
+  padding:34px 28px 28px;border-radius:4px;text-align:center;
+  transform:rotate(-1.4deg);position:relative;
+  box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 0 40px rgba(180,140,60,.18);
+}
+.tape{position:absolute;top:-14px;left:50%;width:100px;height:28px;
+  background:rgba(232,180,74,.65);transform:translateX(-50%) rotate(3deg)}
+.note h1{font-size:2.1rem;line-height:1.1;margin-bottom:8px;color:var(--red)}
+.sub{font-size:1.35rem;margin-bottom:22px}
+.choice{margin-bottom:18px}
+.choice small{display:block;margin-top:6px;font-size:1.15rem;opacity:.8}
+
+.btn{
+  font-family:'Caveat',cursive;font-size:1.6rem;font-weight:700;
+  padding:8px 26px;border:3px solid #2b1b10;border-radius:10px 14px 9px 15px;
+  cursor:pointer;color:#fff;box-shadow:3px 4px 0 #2b1b10;
+  transition:transform .15s,box-shadow .15s;
+}
+.btn:hover{transform:translate(-1px,-2px) rotate(-1deg)}
+.btn:active{transform:translate(3px,4px);box-shadow:0 0 0 #2b1b10}
+.green{background:var(--green)} .red{background:var(--red)} .gold{background:var(--gold);color:#2b1b10}
+.btn.run{position:fixed;z-index:100;transition:left .25s ease-out,top .25s ease-out}
+
+/* vintage scroll letter */
+.scroll{position:relative;max-width:740px;width:100%;animation:unfold .9s ease-out both;transform:rotate(.5deg)}
+@keyframes unfold{from{opacity:0;transform:translateY(40px) scale(.92) rotate(-3deg)}to{opacity:1}}
+.rod{position:relative;z-index:3;height:24px;margin:0 -10px;border-radius:14px;
+  background:linear-gradient(#fff,#e9e4da 55%,#bdb6a8);box-shadow:0 6px 12px rgba(0,0,0,.45)}
+.rod::before,.rod::after{content:"";position:absolute;top:3px;width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#e8c79a,#a9763d)}
+.rod::before{left:-8px}.rod::after{right:-8px}
+.paper{position:relative;color:#3a2414;padding:34px 40px 34px;margin:-6px 8px;z-index:1}
+.paper::before{content:"";position:absolute;inset:0;z-index:-1;filter:url(#rough);
+  background:
+    radial-gradient(ellipse at 25% 8%,rgba(255,240,190,.55),transparent 55%),
+    radial-gradient(ellipse at 85% 95%,rgba(150,80,10,.45),transparent 60%),
+    linear-gradient(#e6bf72,#d9a955 60%,#c98f3c);
+  box-shadow:inset 0 0 40px rgba(110,60,10,.55)}
+.iluv{text-align:center;font-size:1.9rem;font-weight:700;margin-bottom:14px;letter-spacing:2px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;justify-content:center}
+.tab{background:none;border:none;border-bottom:3px solid transparent;color:#3a2414;
+  font:inherit;font-size:1.5rem;font-weight:700;cursor:pointer;padding:2px 10px;opacity:.6}
+.tab.active{border-color:var(--red);opacity:1}
+
+.lang{display:none;transform:rotate(-1.3deg)}
+.lang.active{display:block;animation:fade .5s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.lang h2{font-family:'Playfair Display',serif;font-style:italic;font-size:1.7rem;margin-bottom:16px;color:#7a2418}
+.lang p{white-space:pre-line;font-size:1.55rem;line-height:1.5;margin-bottom:16px}
+#ta p,#ta h2{font-family:'Noto Serif Tamil',serif;font-size:1.1rem;line-height:1.9}
+#ml p,#ml h2{font-family:'Noto Serif Malayalam',serif;font-size:1.1rem;line-height:1.9}
+#ta h2,#ml h2{font-size:1.3rem}
+.lang p.sign{text-align:right;color:#7a2418;font-weight:600}
+
+.verdict{margin-top:24px;padding-top:18px;border-top:2px dashed rgba(74,47,27,.4);text-align:center}
+.ask{font-size:1.6rem;margin-bottom:10px}
+.mini{font-family:'Caveat',cursive;font-size:1.4rem;font-weight:700;padding:5px 18px;margin:4px;
+  border:2px solid var(--ink);border-radius:20px;background:transparent;color:var(--ink);cursor:pointer;transition:.2s}
+.mini.like:hover{background:var(--green);color:#fff}
+.mini.dislike:hover{background:var(--red);color:#fff}
+.reply{font-size:1.6rem;margin-top:14px;min-height:2em;color:#7a2418;font-weight:700}
+.reply a{display:inline-block;margin-top:8px;color:#fff;background:#25a244;padding:4px 16px;border-radius:20px;text-decoration:none}
+
+/* finale */
+#finale{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;pointer-events:none}
+#finale.show{display:flex}
+#finale h2{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,8vw,5rem);
+  text-shadow:0 0 25px var(--gold);opacity:0;animation:pop 1.2s 3.5s forwards}
+#finale span{color:var(--gold);font-family:'Caveat',cursive;font-size:1.3em}
+#finale .mini{pointer-events:auto;color:#fff;border-color:#fff;margin-top:24px;opacity:0;animation:pop 1s 5s forwards}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#000a;
+  padding:8px 18px;border-radius:20px;font-size:1.4rem;z-index:200;opacity:0;transition:.3s;pointer-events:none}
+#toast.show{opacity:1}
+
+@media(max-width:520px){.paper{padding:28px 22px 26px}.note h1{font-size:1.8rem}}
+
+/* full-page photo backgrounds (no zoom, so no extra blur) */
+.bg{position:fixed;inset:0;z-index:0;opacity:0;transition:opacity 1s;pointer-events:none;
+  background-color:#0f1b2d;background-position:center;background-repeat:no-repeat}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,12,24,.3),rgba(6,12,24,.55))}
+
+/* snowy gifts scene: fill the screen, biggest scale it needs and nothing more */
+#bgScene{background-image:url(bg-scene.png);background-size:cover}
+
+/* tree photo is tall and small: keep its real proportions at full height and
+   repeat it sideways on wide screens, so it is never stretched or over-zoomed */
+#bgTree{background-image:url(bg-tree.png);background-size:auto 100%;
+  background-repeat:repeat-x;background-position:center top}
+
+body.gate #bgScene{opacity:1}
+body:not(.gate) #bgTree{opacity:1}
+
+/* Santa: white photo background melts into the parchment */
+.santa{display:block;width:200px;max-width:50%;margin:4px auto 2px;mix-blend-mode:multiply}

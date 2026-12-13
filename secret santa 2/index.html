@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Vyshnavi 🎄 from your Secret Santa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,500&family=Noto+Serif+Tamil:wght@400;600&family=Noto+Serif+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="gate">
+
+<canvas id="snow"></canvas>
+<canvas id="fw"></canvas>
+<div class="lights" aria-hidden="true"></div>
+<div id="bgScene" class="bg"></div><div id="bgTree" class="bg"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+  <pattern id="stitch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="7" height="7" fill="#b3261e"/><rect width="7" height="2.6" fill="#e0483c"/><rect y="3.6" width="7" height="1" fill="#7d130d"/></pattern>
+</defs></svg>
+
+<!-- 1. FUNNY DISCLAIMER -->
+<section id="gate" class="screen show">
+  <div class="note">
+    <span class="tape"></span>
+    <h1>⚠️ Top Secret Disclaimer ⚠️</h1>
+    <p class="sub">This page contains extremely sensitive amounts of friendship. Proceed carefully, Vyshnavi.</p>
+
+    <div class="choice">
+      <button id="btnIn" class="btn green">Get in 🚪</button>
+      <small>Vyshnavi, you should not share this to anyone 😂</small>
+    </div>
+
+    <div class="choice">
+      <button id="btnShare" class="btn red">I will share this 📢</button>
+      <small>(good luck clicking that)</small>
+    </div>
+
+    <div class="choice">
+      <button id="btnSanta" class="btn gold">Santa Shower 🎆</button>
+      <small>press for a little surprise</small>
+    </div>
+  </div>
+</section>
+
+<!-- 2. LETTER -->
+<section id="letter" class="screen">
+  <div class="scroll">
+  <div class="rod"></div>
+  <div class="paper">
+    <img class="santa" src="santa.png" alt="Your Secret Santa" data-fallback="santa">
+    <p class="iluv">· Your Secret Santa ·</p>
+
+    <div class="tabs">
+      <button class="tab active" data-lang="ta">தமிழ்</button>
+      <button class="tab" data-lang="ml">മലയാളം</button>
+      <button class="tab" data-lang="en">English</button>
+    </div>
+
+    <article class="lang active" id="ta" lang="ta">
+      <h2>என் நண்பி வைஷ்ணவிக்கு</h2>
+      <p>வைஷ்ணவி!
+உன் பெயரை சொன்னாலே,
+எங்க குரூப்புக்கே சந்தோஷம் வரும்,
+நீ சிரிச்சா போதும்,
+அந்த நாளே அழகாயிடும்!</p>
+      <p>நீ ஒரு சூப்பர் நண்பி,
+கோபம் வந்தாலும் சட்டுனு மறந்திடுவ,
+யாருக்கு கஷ்டம்னாலும்,
+முதல் ஆளா ஓடி வந்திடுவ!</p>
+      <p>இந்த சின்ன பரிசு,
+உன் பெரிய மனசுக்கு ஒரு சின்ன thanks,
+Secret Santa யாருனு யோசிக்காத,
+உன் நண்பி தான், அதுல சந்தேகமே வேண்டாம்!</p>
+      <p>கிறிஸ்துமஸ் வருது,
+புது வருஷம் வருது,
+நீ எப்பவும் இப்படியே,
+சிரிச்சிக்கிட்டே, ஜாலியா இருக்கணும்!</p>
+      <p>வைஷ்ணவி, நீ எங்களுக்கு கிடைச்ச,
+ஒரு அழகான gift,
+இந்த பரிசு உனக்கு பிடிச்சிருக்கும்னு,
+நம்புறேன் என் செல்ல நண்பியே!</p>
+      <p class="sign">Merry Christmas! 🎅<br>- உன் Friendly Secret Santa</p>
+    </article>
+
+    <article class="lang" id="ml" lang="ml">
+      <h2>എന്റെ കൂട്ടുകാരി വൈഷ്ണവിക്ക്</h2>
+      <p>വൈഷ്ണവി!
+നിന്റെ പേര് കേട്ടാൽ മതി,
+ഞങ്ങളുടെ ഗ്രൂപ്പിന് മുഴുവൻ സന്തോഷം വരും,
+നീ ഒന്ന് ചിരിച്ചാൽ മതി,
+ആ ദിവസം തന്നെ മനോഹരമാകും!</p>
+      <p>നീ ഒരു സൂപ്പർ കൂട്ടുകാരിയാണ്,
+ദേഷ്യം വന്നാലും പെട്ടെന്ന് മറക്കും,
+ആർക്കെങ്കിലും കഷ്ടം വന്നാൽ,
+ആദ്യം ഓടി വരുന്നതും നീ തന്നെ!</p>
+      <p>ഈ ചെറിയ സമ്മാനം,
+നിന്റെ വലിയ മനസ്സിന് ഒരു ചെറിയ thanks,
+Secret Santa ആരാണെന്ന് ആലോചിക്കേണ്ട,
+നിന്റെ കൂട്ടുകാരി തന്നെ, അതിൽ സംശയമേ വേണ്ട!</p>
+      <p>ക്രിസ്മസ് വരുന്നു,
+പുതുവർഷം വരുന്നു,
+നീ എപ്പോഴും ഇങ്ങനെ തന്നെ,
+ചിരിച്ചുകൊണ്ട്, സന്തോഷമായി ഇരിക്കണം!</p>
+      <p>വൈഷ്ണവി, നീ ഞങ്ങൾക്ക് കിട്ടിയ,
+ഒരു മനോഹരമായ gift ആണ്,
+ഈ സമ്മാനം നിനക്ക് ഇഷ്ടപ്പെടുമെന്ന്,
+ഞാൻ വിശ്വസിക്കുന്നു എന്റെ പ്രിയ കൂട്ടുകാരി!</p>
+      <p class="sign">Merry Christmas! 🎅<br>- നിന്റെ Friendly Secret Santa</p>
+    </article>
+
+    <article class="lang" id="en" lang="en">
+      <h2>To My Friend Vyshnavi</h2>
+      <p>Vyshnavi!
+Just hearing your name,
+Brings happiness to our whole group,
+If you smile once,
+That whole day becomes beautiful!</p>
+      <p>You are a super friend,
+Even if you get angry, you forget it quickly,
+If anyone is in trouble,
+You will be the first one to run and help!</p>
+      <p>This small gift,
+Is a small thanks for your big heart,
+Don't wonder who your Secret Santa is,
+It's your friend, no doubt about it!</p>
+      <p>Christmas is coming,
+New Year is coming,
+You should always stay like this,
+Smiling and happy always!</p>
+      <p>Vyshnavi, you are a beautiful gift we got,
+I hope you like this gift,
+My dear friend!</p>
+      <p class="sign">Merry Christmas! 🎅<br>- Your Friendly Secret Santa</p>
+    </article>
+
+    <div class="verdict">
+      <p class="ask">So... what do you think? 🎁</p>
+      <button id="btnLike" class="mini like">👍 Like it</button>
+      <button id="btnDislike" class="mini dislike">👎 Not like it</button>
+      <p id="reply" class="reply"></p>
+    </div>
+  </div>
+  <div class="rod"></div>
+</div>
+</section>
+
+<!-- 3. FIREWORK FINALE -->
+<div id="finale">
+  <h2>Merry Christmas<br><span>Vyshnavi!</span> 🎄</h2>
+  <button id="btnBack" class="mini">← back</button>
+</div>
+
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
